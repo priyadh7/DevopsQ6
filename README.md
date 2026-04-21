@@ -12,3 +12,26 @@ kubectl get all
 kubectl get deployment myapp -o yaml
 kubectl delete deployment myapp
 kubectl delete service myapp
+
+Using a YAML manifest (deployment.yaml)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myapp
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: myapp
+  template:
+    metadata:
+      labels:
+        app: myapp
+    spec:
+      containers:
+      - name: myapp
+        image: nginx:latest
+        ports:
+        - containerPort: 80
+kubectl apply -f deployment.yaml
+kubectl get all
